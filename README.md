@@ -32,17 +32,17 @@ table can never claim a rule the code does not actually follow.
 
 | day | file | language | size | lines | best | the rule I gave myself |
 |---|---|---|---|---|---|---|
-| 01 | `day01.py` | Python | 365 B | 15 | 7.3 ms | the plain one - readable Python, the baseline the others are judged against |
-| 01 | `day01.jq` | jq | 385 B | 7 | 4.5 ms | shortest that still works - one jq expression, no shell around it |
-| 01 | `day01.sh` | Bash | 1137 B | 39 | 17.5 ms | builtins only - no sort, no awk, no expr, no subprocesses |
-| 02 | `day02.py` | Python | 657 B | 25 | 7.4 ms | the plain one - readable Python, the baseline the others are judged against |
+| 01 | `day01.py` | Python | 365 B | 15 | 7.0 ms | the plain one - readable Python, the baseline the others are judged against |
+| 01 | `day01.jq` | jq | 385 B | 7 | 4.9 ms | shortest that still works - one jq expression, no shell around it |
+| 01 | `day01.sh` | Bash | 1137 B | 39 | 17.1 ms | builtins only - no sort, no awk, no expr, no subprocesses |
+| 02 | `day02.py` | Python | 657 B | 25 | 7.3 ms | the plain one - readable Python, the baseline the others are judged against |
 | 02 | `day02.rs` | Rust | 1730 B | 48 | 500 µs | fastest that works - batch each colour in one closed-form step |
-| 02 | `day02.sql` | SQLite | 1963 B | 43 | 3.8 ms | wrong tool, no host code - the whole puzzle is one statement |
-| 03 | `day03.tcl` | Tcl | 1318 B | 40 | 869.1 ms | — |
-| 03 | `day03.go` | Go | 1681 B | 77 | 27.6 ms | — |
-| 03 | `day03.py` | Python | 2154 B | 80 | 70.0 ms | — |
+| 02 | `day02.sql` | SQLite | 1963 B | 43 | 3.6 ms | wrong tool, no host code - the whole puzzle is one statement |
+| 03 | `day03.tcl` | Tcl | 1406 B | 41 | 879.2 ms | wrong tool, right answer - pure Tcl 8.6, no packages, one array keyed x,y |
+| 03 | `day03.go` | Go | 1766 B | 78 | 26.2 ms | fastest that works - hand-written byte scanner, standard library only |
+| 03 | `day03.py` | Python | 2244 B | 81 | 70.4 ms | the plain one - readable Python, the baseline the others are judged against |
 
-Measured on one machine (Intel i7-14700F), wall clock including interpreter startup, best of 5 runs, with Python 3.14.8 · bash 5.3.20 · jq 1.8.2 · SQLite 3.50.4 · rustc 1.100.1. Every row was produced by running the file in this repo, so the numbers cannot drift from the code. The point is the shape of the code, not the benchmark: the 7 languages here span 365-2154 bytes, and the widest runtime gap (day02.rs at 0.5 ms against day03.tcl at 869.1 ms) is the difference between a closed form and a simulation.
+Measured on one machine (Intel i7-14700F), wall clock including interpreter startup, best of 5 runs, with Python 3.14.8 · bash 5.3.20 · jq 1.8.2 · SQLite 3.50.4 · rustc 1.100.1. Every row was produced by running the file in this repo, so the numbers cannot drift from the code. The point is the shape of the code, not the benchmark: the 7 languages here span 365-2244 bytes, and the widest runtime gap (day02.rs at 0.5 ms against day03.tcl at 879.2 ms) is the difference between a closed form and a simulation.
 <!-- END GENERATED -->
 
 ## Running them

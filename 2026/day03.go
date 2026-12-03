@@ -1,4 +1,5 @@
 // Advent of Code 2026 - day 3 (Go)
+// Constraint: fastest that works - hand-written byte scanner, standard library only
 package main
 
 // Advent of Code 2026 - day 3 (Go): hand-written byte scanner, no libraries.

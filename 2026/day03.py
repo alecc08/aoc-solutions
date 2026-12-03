@@ -1,4 +1,5 @@
 # Advent of Code 2026 - day 3 (Python)
+# Constraint: the plain one - readable Python, the baseline the others are judged against
 import sys
 
 

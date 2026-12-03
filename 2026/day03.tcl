@@ -2,6 +2,7 @@
 # The point set is one big associative array keyed "x,y"; every square is
 # found by taking two points as one side and rotating the side +/-90 degrees.
 # p1 counts squares whose chosen side is horizontal and opens downward.
+# Constraint: wrong tool, right answer - pure Tcl 8.6, no packages, one array keyed x,y
 set y -1
 set n 0
 while {[gets stdin line] >= 0} {
