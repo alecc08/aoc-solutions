@@ -1,10 +1,10 @@
-// Advent of Code 2026 - day 2 (Rust) - part 1 single pass; part 2 greedy.
-// Build: rustc -O -o day02 day02.rs && ./day02 < input
+// Advent of Code 2026 - day 2 (Rust)
 // Since each colour's distance depends only on the current mod-6 position, and
 // 36 mod-6 states are visited in a cycle, a whole batch of a colour can be
 // taken at once: after `n` uses the position and total advance by a closed form.
 // So the greedy loop only re-picks when the chosen colour's count is drained —
 // O(#program + 6 * uses), which is why it runs in ~0 ms.
+// Constraint: fastest that works - batch each colour in one closed-form step
 use std::io::Read;
 
 fn main() {

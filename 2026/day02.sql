@@ -1,8 +1,8 @@
--- Advent of Code 2026 - day 2 (SQLite) - the walk entirely as recursive CTEs.
--- Run: sqlite3 -init day02.sql :memory: < input
+-- Advent of Code 2026 - day 2 (SQLite)
 -- Part 1: one row per program step. Part 2 greedy: take colour c iff no other
 -- colour with count>0 has a larger distance from the current position; the six
 -- colours have distinct distances 1..6, so exactly one c survives each step.
+-- Constraint: wrong tool, no host code - the whole puzzle is one statement
 CREATE TABLE prog(line TEXT);
 .import --csv /dev/stdin prog
 WITH RECURSIVE
