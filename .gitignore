@@ -1,0 +1,7 @@
+# puzzle input is personal and AoC asks that it not be redistributed
+2026/data/
+input*
+*.txt
+*.out
+day[0-9][0-9]
+__pycache__/
