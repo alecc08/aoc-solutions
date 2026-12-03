@@ -85,12 +85,12 @@ Whitespace (d11) · TeX and a Piet interpreter (d12).
 
 | day | file | language | size | lines | best | the rule I gave myself |
 |---|---|---|---|---|---|---|
-| 01 | `day01.py` | Python | 365 B | 15 | 12.0 ms | the plain one - readable Python, the baseline the others are judged against |
-| 01 | `day01.jq` | jq | 385 B | 7 | 11.4 ms | shortest that still works - one jq expression, no shell around it |
-| 01 | `day01.sh` | Bash | 1137 B | 39 | 47.9 ms | builtins only - no sort, no awk, no expr, no subprocesses |
-| 02 | `day02.py` | Python | 657 B | 25 | 14.5 ms | the plain one - readable Python, the baseline the others are judged against |
-| 02 | `day02.rs` | Rust | 1730 B | 48 | 1.8 ms | fastest that works - batch each colour in one closed-form step |
-| 02 | `day02.sql` | SQLite | 1963 B | 43 | 12.1 ms | wrong tool, no host code - the whole puzzle is one statement |
+| 01 | `day01.py` | Python | 365 B | 15 | 14.0 ms | the plain one - readable Python, the baseline the others are judged against |
+| 01 | `day01.jq` | jq | 385 B | 7 | 8.7 ms | shortest that still works - one jq expression, no shell around it |
+| 01 | `day01.sh` | Bash | 1137 B | 39 | 35.8 ms | builtins only - no sort, no awk, no expr, no subprocesses |
+| 02 | `day02.py` | Python | 657 B | 25 | 12.6 ms | the plain one - readable Python, the baseline the others are judged against |
+| 02 | `day02.rs` | Rust | 1730 B | 48 | 2.1 ms | fastest that works - batch each colour in one closed-form step |
+| 02 | `day02.sql` | SQLite | 1963 B | 43 | 17.2 ms | wrong tool, no host code - the whole puzzle is one statement |
 
 Measured on one machine (Intel i7-14700F), wall clock including interpreter startup, best of 5 runs, with Python 3.14.8 · bash 5.3.20 · jq 1.8.2 · SQLite 3.50.4 · rustc 1.100.1. Every row was produced by running the file in this repo, so the numbers cannot drift from the code. The point of the table is the shape of the code: what a 365-byte program costs against a 1963-byte one.
 <!-- END GENERATED -->
