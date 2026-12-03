@@ -32,14 +32,14 @@ table can never claim a rule the code does not actually follow.
 
 | day | file | language | size | lines | best | the rule I gave myself |
 |---|---|---|---|---|---|---|
-| 01 | `day01.py` | Python | 365 B | 15 | 14.9 ms | the plain one - readable Python, the baseline the others are judged against |
-| 01 | `day01.jq` | jq | 385 B | 7 | 17.0 ms | shortest that still works - one jq expression, no shell around it |
-| 01 | `day01.sh` | Bash | 1137 B | 39 | 44.1 ms | builtins only - no sort, no awk, no expr, no subprocesses |
-| 02 | `day02.py` | Python | 657 B | 25 | 16.0 ms | the plain one - readable Python, the baseline the others are judged against |
+| 01 | `day01.py` | Python | 365 B | 15 | 13.1 ms | the plain one - readable Python, the baseline the others are judged against |
+| 01 | `day01.jq` | jq | 385 B | 7 | 16.5 ms | shortest that still works - one jq expression, no shell around it |
+| 01 | `day01.sh` | Bash | 1137 B | 39 | 43.9 ms | builtins only - no sort, no awk, no expr, no subprocesses |
+| 02 | `day02.py` | Python | 657 B | 25 | 13.7 ms | the plain one - readable Python, the baseline the others are judged against |
 | 02 | `day02.rs` | Rust | 1730 B | 48 | 2.1 ms | fastest that works - batch each colour in one closed-form step |
-| 02 | `day02.sql` | SQLite | 1963 B | 43 | 9.6 ms | wrong tool, no host code - the whole puzzle is one statement |
+| 02 | `day02.sql` | SQLite | 1963 B | 43 | 11.3 ms | wrong tool, no host code - the whole puzzle is one statement |
 
-Measured on one machine (Intel i7-14700F), wall clock including interpreter startup, best of 5 runs, with Python 3.14.8 · bash 5.3.20 · jq 1.8.2 · SQLite 3.50.4 · rustc 1.100.1. Every row was produced by running the file in this repo, so the numbers cannot drift from the code. The point is the shape of the code, not the benchmark: the 5 languages here span 365-1963 bytes, and the widest runtime gap (day02.rs at 2.1 ms against day01.sh at 44.1 ms) is the difference between a closed form and a simulation.
+Measured on one machine (Intel i7-14700F), wall clock including interpreter startup, best of 5 runs, with Python 3.14.8 · bash 5.3.20 · jq 1.8.2 · SQLite 3.50.4 · rustc 1.100.1. Every row was produced by running the file in this repo, so the numbers cannot drift from the code. The point is the shape of the code, not the benchmark: the 5 languages here span 365-1963 bytes, and the widest runtime gap (day02.rs at 2.1 ms against day01.sh at 43.9 ms) is the difference between a closed form and a simulation.
 <!-- END GENERATED -->
 
 ## Running them
