@@ -32,17 +32,17 @@ table can never claim a rule the code does not actually follow.
 
 | day | file | language | size | lines | best | the rule I gave myself |
 |---|---|---|---|---|---|---|
-| 01 | `day01.py` | Python | 365 B | 15 | 21.9 ms | the plain one - readable Python, the baseline the others are judged against |
-| 01 | `day01.jq` | jq | 385 B | 7 | 11.2 ms | shortest that still works - one jq expression, no shell around it |
-| 01 | `day01.sh` | Bash | 1137 B | 39 | 45.9 ms | builtins only - no sort, no awk, no expr, no subprocesses |
-| 02 | `day02.py` | Python | 657 B | 25 | 27.7 ms | the plain one - readable Python, the baseline the others are judged against |
+| 01 | `day01.py` | Python | 365 B | 15 | 18.3 ms | the plain one - readable Python, the baseline the others are judged against |
+| 01 | `day01.jq` | jq | 385 B | 7 | 9.7 ms | shortest that still works - one jq expression, no shell around it |
+| 01 | `day01.sh` | Bash | 1137 B | 39 | 49.2 ms | builtins only - no sort, no awk, no expr, no subprocesses |
+| 02 | `day02.py` | Python | 657 B | 25 | 23.2 ms | the plain one - readable Python, the baseline the others are judged against |
 | 02 | `day02.rs` | Rust | 1730 B | 48 | 900 µs | fastest that works - batch each colour in one closed-form step |
-| 02 | `day02.sql` | SQLite | 1963 B | 43 | 6.1 ms | wrong tool, no host code - the whole puzzle is one statement |
-| 03 | `day03.tcl` | Tcl | 1406 B | 41 | 1807.4 ms | wrong tool, right answer - pure Tcl 8.6, no packages, one array keyed x,y |
-| 03 | `day03.go` | Go | 1766 B | 78 | 42.8 ms | fastest that works - hand-written byte scanner, standard library only |
-| 03 | `day03.py` | Python | 2244 B | 81 | 114.6 ms | the plain one - readable Python, the baseline the others are judged against |
+| 02 | `day02.sql` | SQLite | 1963 B | 43 | 10.1 ms | wrong tool, no host code - the whole puzzle is one statement |
+| 03 | `day03.tcl` | Tcl | 1406 B | 41 | 1842.5 ms | wrong tool, right answer - pure Tcl 8.6, no packages, one array keyed x,y |
+| 03 | `day03.go` | Go | 1766 B | 78 | 47.3 ms | fastest that works - hand-written byte scanner, standard library only |
+| 03 | `day03.py` | Python | 2244 B | 81 | 116.4 ms | the plain one - readable Python, the baseline the others are judged against |
 
-Measured on one machine (Intel i7-14700F), wall clock including interpreter startup, best of 5 runs, with Python 3.14.8 · bash 5.3.20 · jq 1.8.2 · SQLite 3.50.4 · rustc 1.100.1. Every row was produced by running the file in this repo, so the numbers cannot drift from the code. The point is the shape of the code, not the benchmark: the 7 languages here span 365-2244 bytes, and the widest runtime gap (day02.rs at 0.9 ms against day03.tcl at 1807.4 ms) is the difference between a closed form and a simulation.
+Measured on one machine (Intel i7-14700F), wall clock including interpreter startup, best of 5 runs, with Python 3.14.8 · bash 5.3.20 · jq 1.8.2 · SQLite 3.50.4 · rustc 1.100.1. Every row was produced by running the file in this repo, so the numbers cannot drift from the code. The point is the shape of the code, not the benchmark: the 7 languages here span 365-2244 bytes, and the widest runtime gap (day02.rs at 0.9 ms against day03.tcl at 1842.5 ms) is the difference between a closed form and a simulation.
 <!-- END GENERATED -->
 
 ## Running them
