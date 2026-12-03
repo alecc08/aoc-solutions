@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Advent of Code 2026 - day 1 (Bash, builtins only)
+# Advent of Code 2026 - day 1 (Bash)
 # No sort, no awk, no expr: three selection passes over an associative array.
 # Reads stdin, prints part 1 then part 2.
-# Run: bash day01.sh < input
+# Constraint: builtins only - no sort, no awk, no expr, no subprocesses
 set -uo pipefail
 declare -A cnt=()
 while IFS= read -r id || [[ -n $id ]]; do

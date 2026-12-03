@@ -1,5 +1,5 @@
 # Advent of Code 2026 - day 1 (Python)
-# Run: python3 day01.py < input
+# Constraint: the plain one - readable Python, the baseline the others are judged against
 import sys
 from collections import Counter
 

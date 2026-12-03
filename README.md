@@ -79,3 +79,18 @@ headless nvim, Rust + rayon (d5) · PostScript run by ghostscript (d6) · Guile 
 written point-free, at most 10 characters per part (d7) · `dc` reverse-polish with no
 variables (d8) · a declarative z3 model with no algorithm at all (d9) · Perl golf (d10) ·
 Whitespace (d11) · TeX and a Piet interpreter (d12).
+
+<!-- BEGIN GENERATED (tools/publish_solutions.py) -->
+**After 2 days: 6 solutions in 5 languages** — Bash, Python, Rust, SQLite, jq.
+
+| day | file | language | size | lines | best | the rule I gave myself |
+|---|---|---|---|---|---|---|
+| 01 | `day01.py` | Python | 365 B | 15 | 9.9 ms | the plain one - readable Python, the baseline the others are judged against |
+| 01 | `day01.jq` | jq | 385 B | 7 | 11.9 ms | shortest that still works - one jq expression, no shell around it |
+| 01 | `day01.sh` | Bash | 1137 B | 39 | 46.0 ms | builtins only - no sort, no awk, no expr, no subprocesses |
+| 02 | `day02.py` | Python | 599 B | 25 | 11.6 ms | — |
+| 02 | `day02.rs` | Rust | 1745 B | 48 | 2.2 ms | — |
+| 02 | `day02.sql` | SQLite | 1975 B | 43 | 13.5 ms | — |
+
+Measured on one machine (Intel i7-14700F), wall clock including interpreter startup, best of 5 runs, with Python 3.14.8 · bash 5.3.20(1) · SQLite 3.50.4 · rustc 1.100.1. Every row was produced by running the file in this repo, so the numbers cannot drift from the code. The point of the table is the shape of the code: what a 365-byte program costs against a 1975-byte one.
+<!-- END GENERATED -->
