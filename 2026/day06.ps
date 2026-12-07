@@ -1,0 +1,144 @@
+% Advent of Code 2026 - day 6 (PostScript)
+%!PS
+% Input lines read "a-b,c,d": light a is wired to b, c and d. The lights form an
+% odd-by-odd square grid, so two breadth-first passes from two adjacent corners
+% give every light its grid coordinates from its two distances. The middle light
+% is the one (n-1) hops from each of those corners, and the orientation comes
+% from the eight sign/transpose choices that place lights 1, 2 and 3 at the
+% coordinates the manual demands.
+%!PS
+% Constraint: plain PostScript under Ghostscript; input via the (%stdin) file
+
+/MAXID 4096 def            % largest light ID
+/MAXE  9000 def            % wire count
+/MAXV  4096 def            % light count
+
+/DEG  MAXID array def
+/PRES MAXID array def
+/NBR  MAXID 4 mul array def        % up to 4 neighbours per light
+/EA   MAXE array def
+/EB   MAXE array def
+/Q    MAXV array def
+/D0   MAXID array def
+/D1   MAXID array def
+/CRN  8 array def
+0 1 MAXID 1 sub { dup DEG exch 0 put PRES exch false put } for
+0 1 MAXV 4 mul 1 sub { NBR exch 0 put } for
+
+% ---- read the manual one line at a time: "a-b,c,d" emits the wires (a,b), (a,c), (a,d) ----
+/infile (%stdin) (r) file def
+/NE 0 def /maxid 0 def /buf 256 string def /left 0 def
+/note {  % <nb> on the stack: append edge (left,nb), keep maxid current
+  /nb exch def
+  EA NE left put EB NE nb put /NE NE 1 add def
+  nb maxid gt { /maxid nb def } if
+} def
+% one line "a-b,c,d": every run of digits is a number; the first is the line's
+% left endpoint, the rest are its neighbours. No search/token needed.
+/snum -1 def /nvals 0 def
+/finish {  % flush one accumulated number
+  nvals 0 eq
+    { /left snum def /nvals 1 def
+      left maxid gt { /maxid left def } if }
+    { snum note /nvals nvals 1 add def } ifelse
+  /snum -1 def
+} def
+/parse {  % <line> -> none
+  /s exch def /nvals 0 def
+  0 1 s length 1 sub {
+    /i exch def /ch s i get def
+    ch 48 ge ch 57 le and
+      { snum 0 lt { /snum 0 def } if
+        /snum snum 10 mul ch 48 sub add def }
+      { snum 0 ge { finish } if } ifelse
+  } for
+  snum 0 ge { finish } if
+} def
+{ infile buf readline                 % readline leaves the line under the flag
+  not { pop exit } if                 % flag false at EOF: drop the buffer, stop
+  dup length 0 eq { pop } { parse } ifelse
+} loop
+
+% ---- adjacency, degree, presence (dedup: the manual may name each wire twice) ----
+/addnb {  % <u> <v>: record v in u's neighbour slots if not already there
+  /vv exch def /uu exch def /uu4 uu 4 mul def /found false def
+  0 1 3 { /k exch def found { exit } if
+          NBR uu4 k add get vv eq { /found true def } if } for
+  found not { NBR uu4 DEG uu get add vv put
+              DEG uu DEG uu get 1 add put } if
+} def
+0 1 NE 1 sub {
+  /i exch def /a EA i get def /b EB i get def
+  a b addnb  b a addnb
+  PRES a true put  PRES b true put
+} for
+/nv 0 def
+1 1 maxid { /u exch def PRES u get { /nv nv 1 add def } if } for
+
+/n 1 def { n n mul nv ge { exit } if /n n 1 add def } loop
+
+/nc 0 def
+1 1 maxid { /u exch def
+  PRES u get DEG u get 2 eq and { CRN nc u put /nc nc 1 add def } if } for
+
+/bfs {                       % <src> <dist-array> -> fills it with hop counts
+  /dd exch def /ss exch def
+  0 1 MAXID 1 sub { dd exch -1 put } for
+  /qh 0 def /qt 0 def  Q qt ss put /qt qt 1 add def  dd ss 0 put
+  { qh qt lt not { exit } if
+    /u Q qh get def /qh qh 1 add def /ub u 4 mul def
+    0 1 3 { /k exch def NBR ub k add get dup 0 ne
+        { /v exch def dd v get -1 eq
+            { dd v dd u get 1 add put  Q qt v put /qt qt 1 add def }
+            if }
+        { pop } ifelse } for
+  } loop
+} def
+
+CRN 0 get D0 bfs
+/c1 0 def
+1 1 nc 1 sub { /j exch def D0 CRN j get get n 1 sub eq { /c1 CRN j get def } if } for
+c1 D1 bfs
+
+% ---- part 1: the light (n-1) hops from both adjacent corners ----
+1 1 maxid { /u exch def
+  PRES u get D0 u get n 1 sub eq D1 u get n 1 sub eq and and
+    { u == } if } for
+
+% ---- part 2: coordinates from the two distances, then fix the orientation ----
+% r = (d0 + d1 - (n-1)) / 2, c = (d0 - d1 + (n-1)) / 2, exactly as the distances imply
+/xy { /u exch def
+      D0 u get D1 u get add n 1 sub sub 2 idiv
+      D0 u get D1 u get sub n 1 sub add 2 idiv } def
+
+% the real manual has a light 2026; the small example stops at 9 and asks for 7
+/has2026 2026 maxid le PRES 2026 get and def
+/tgt has2026 { 2026 } { 7 } ifelse def
+/AX has2026 { [47 29 56] } { [11 10 12] } ifelse def
+/AY has2026 { [30 59 35] } { [20 22 20] } ifelse def
+
+% the eight symmetries of the square, each taking (r c) and returning (x y)
+/TF [ { }                     % ( r  c)
+      { neg }                 % ( r -c)
+      { exch neg exch }       % (-r  c)
+      { neg exch neg exch }   % (-r -c)
+      { exch }                % ( c  r)
+      { exch neg }            % ( c -r)
+      { neg exch }            % (-c  r)
+      { exch neg exch neg }   % (-c -r)
+    ] def
+
+0 1 7 { /t exch def
+  1 xy TF t get exec  /y1 exch def /x1 exch def
+  /tx AX 0 get x1 sub def /ty AY 0 get y1 sub def
+  /ok true def
+  2 1 3 { /j exch def
+    j xy TF t get exec /yy exch def /xx exch def
+    xx tx add AX j 1 sub get ne  yy ty add AY j 1 sub get ne  or
+      { /ok false def } if
+  } for
+  ok { tgt xy TF t get exec /yy exch def /xx exch def
+       xx tx add 12 string cvs print (,) print
+       yy ty add 12 string cvs print (\n) print } if
+} for
+quit

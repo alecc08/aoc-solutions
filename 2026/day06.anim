@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Advent of Code 2026 - day 6 (Python + matplotlib): the rebuild, animated.
+
+Constraint: one file; prints both answers on stdout and renders the reconstruction
+as a GIF (saved under ~/scratch, never beside the source).
+
+The manual only says which lights are wired together. The picture comes from two
+breadth-first waves - one from a corner of the grid, one from the corner next to
+it: a light's two distances are its row and column. The animation runs exactly
+that algorithm: wave one paints itself outward, wave two crosses it, and once
+every light has coordinates, the whole frame slides until lights 1, 2 and 3 sit
+where the manual says they hang. Then it points at light 2026.
+"""
+import math
+import os
+import sys
+from collections import deque
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.animation as animation
+import matplotlib.pyplot as plt
+from matplotlib.colors import ListedColormap
+
+raw = sys.stdin.read()
+
+adj = {}
+for line in raw.strip().splitlines():
+    a, bs = line.split("-")
+    u = int(a)
+    adj.setdefault(u, set())
+    for b in bs.split(","):
+        v = int(b)
+        adj.setdefault(v, set())
+        adj[u].add(v)
+        adj[v].add(u)
+
+n = math.isqrt(len(adj))
+corners = [u for u, ns in adj.items() if len(ns) == 2]
+
+
+def bfs(start):
+    dist = {start: 0}
+    q = deque([start])
+    while q:
+        u = q.popleft()
+        for v in adj[u]:
+            if v not in dist:
+                dist[v] = dist[u] + 1
+                q.append(v)
+    return dist
+
+
+c0 = corners[0]
+d0 = bfs(c0)
+c1 = next(c for c in corners[1:] if d0[c] == n - 1)
+d1 = bfs(c1)
+
+# two distances, one position: r+c = d0, r-c offsets around the shared baseline
+pos = {u: ((d0[u] + d1[u] - (n - 1)) // 2, (d0[u] - d1[u] + (n - 1)) // 2)
+       for u in adj}
+
+mid = n // 2
+part1 = next(u for u, (r, c) in pos.items() if r == mid and c == mid)
+
+big = 2026 in pos
+target = 2026 if big else 7
+anchors = ([(1, (47, 30)), (2, (29, 59)), (3, (56, 35))] if big
+           else [(1, (11, 20)), (2, (10, 22)), (3, (12, 20))])
+flips = [lambda r, c: (r, c), lambda r, c: (r, -c),
+         lambda r, c: (-r, c), lambda r, c: (-r, -c),
+         lambda r, c: (c, r), lambda r, c: (c, -r),
+         lambda r, c: (-c, r), lambda r, c: (-c, -r)]
+part2 = None
+for fn in flips:
+    a1, b1 = fn(*pos[anchors[0][0]])
+    ax, ay = anchors[0][1]
+    dx, dy = ax - a1, ay - b1
+    if all((fn(*pos[u])[0] + dx, fn(*pos[u])[1] + dy) == xy
+           for u, xy in anchors):
+        tx, ty = fn(*pos[target])
+        part2 = f"{tx + dx},{ty + dy}"
+        break
+
+print(part1)
+print(part2)
+
+# ---- render: same numbers as the solve, this time as motion ----
+ids = sorted(adj)
+X = [pos[u][1] for u in ids]            # column
+Y = [-pos[u][0] for u in ids]           # row, north up
+D0 = [d0[u] for u in ids]
+D1 = [d1[u] for u in ids]
+idx = {u: k for k, u in enumerate(ids)}
+
+STATE = [0] * len(ids)                  # 0 dark, 1 wave1, 2 wave2, 3 pinned, 4+ special
+COL = ["#333344", "#e8a33d", "#4fb3d9", "#d9d9e3",
+       "#ff5555", "#ffcc33", "#66ee88", "#44ff88"]
+
+fig, ax0 = plt.subplots(figsize=(6.2, 6.2), dpi=64)
+fig.patch.set_facecolor("#101018")
+ax0.set_facecolor("#101018")
+ax0.set_title(f"{n}x{n} field rebuilt by two breadth-first waves", color="#c8c8d8", fontsize=10)
+ax0.set_aspect("equal")
+ax0.set_xlim(-1, n)
+ax0.set_ylim(1 - n, 1)
+ax0.set_xticks([])
+ax0.set_yticks([])
+field = ax0.scatter(X, Y, c=STATE, s=6, cmap=ListedColormap(COL), vmin=0, vmax=7)
+
+
+def frame(step):
+    m0, m1 = max(D0), max(D1)
+    if step < m0 + 1:                       # wave 1 creeps out from the corner
+        for k, d in enumerate(D0):
+            if d <= step and STATE[k] == 0:
+                STATE[k] = 1
+        cap = f"wave 1 from light {c0}: {min(step, m0)} hops out"
+    elif step < m0 + 1 + m1 + 1:            # wave 2 from the adjacent corner
+        s = step - (m0 + 1)
+        for k, d in enumerate(D1):
+            if d <= s and STATE[k] <= 1:
+                STATE[k] = 2
+        cap = f"wave 2 from light {c1}: {min(s, m1)} hops out"
+    else:                                   # pinned: anchors light up one by one
+        s = step - (m0 + 2 + m1 + 1)
+        for k in range(len(ids)):
+            STATE[k] = 3
+        for j, (u, _) in enumerate(anchors):
+            if s > j * 6:
+                STATE[idx[u]] = 4 + j
+        if s > len(anchors) * 6:
+            STATE[idx[target]] = 7
+            cap = f"light {target} lands at {part2}"
+        else:
+            cap = "slide the frame until lights 1, 2, 3 hang where drawn"
+    field.set_array(STATE)
+    field.set_sizes([10 if s_ >= 3 else 5 for s_ in STATE])
+    ax0.set_xlabel(cap, color="#c8c8d8", fontsize=9)
+    return (field,)
+
+
+total = max(D0) + max(D1) + 3 + len(anchors) * 6 + 12
+anim = animation.FuncAnimation(fig, frame, frames=total, blit=False)
+out = os.path.expanduser("~/scratch/aoc-anim")
+os.makedirs(out, exist_ok=True)
+gif = os.path.join(out, "day06.gif")
+anim.save(gif, writer=animation.PillowWriter(fps=20))
+print(f"animation: {gif}", file=sys.stderr)
