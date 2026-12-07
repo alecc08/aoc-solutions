@@ -28,27 +28,28 @@ The `Constraint:` line in each file is what the table's last column is built fro
 table can never claim a rule the code does not actually follow.
 
 <!-- BEGIN GENERATED (tools/publish_solutions.py) -->
-**After 5 days: 15 solutions in 10 languages** — Bash, C++, Go, Lua, Make, Python, Rust, SQLite, Tcl, jq.
+**After 6 days: 16 solutions in 10 languages** — Bash, C++, Go, Lua, Make, Python, Rust, SQLite, Tcl, jq.
 
 | day | file | language | size | lines | best | the rule I gave myself |
 |---|---|---|---|---|---|---|
-| 01 | `day01.py` | Python | 365 B | 15 | 12.2 ms | the plain one - readable Python, the baseline the others are judged against |
-| 01 | `day01.jq` | jq | 385 B | 7 | 8.1 ms | shortest that still works - one jq expression, no shell around it |
-| 01 | `day01.sh` | Bash | 1137 B | 39 | 32.1 ms | builtins only - no sort, no awk, no expr, no subprocesses |
-| 02 | `day02.py` | Python | 657 B | 25 | 8.0 ms | the plain one - readable Python, the baseline the others are judged against |
-| 02 | `day02.rs` | Rust | 1730 B | 48 | 2.0 ms | fastest that works - batch each colour in one closed-form step |
-| 02 | `day02.sql` | SQLite | 1963 B | 43 | 10.4 ms | wrong tool, no host code - the whole puzzle is one statement |
-| 03 | `day03.tcl` | Tcl | 1406 B | 41 | 862.2 ms | wrong tool, right answer - pure Tcl 8.6, no packages, one array keyed x,y |
-| 03 | `day03.go` | Go | 1766 B | 78 | 87.5 ms | fastest that works - hand-written byte scanner, standard library only |
-| 03 | `day03.py` | Python | 2244 B | 81 | 68.6 ms | the plain one - readable Python, the baseline the others are judged against |
-| 04 | `day04.py` | Python | 1525 B | 72 | 69.5 ms | — |
-| 04 | `day04.mk` | Make | 2024 B | 56 | 12718.1 ms | — |
-| 04 | `day04.cpp` | C++ | 3755 B | 101 | 2.8 ms | — |
-| 05 | `day05.py` | Python | 1062 B | 41 | 18.6 ms | — |
-| 05 | `day05.lua` | Lua | 1880 B | 65 | 16.9 ms | Lua 5.4 only - no libraries, one table used as a set, integer arithmetic |
-| 05 | `day05.rs` | Rust | 3172 B | 103 | 7.4 ms | fastest that works - std::thread::scope, zero crates (rayon would need a registry) |
+| 01 | `day01.py` | Python | 365 B | 15 | 8.0 ms | the plain one - readable Python, the baseline the others are judged against |
+| 01 | `day01.jq` | jq | 385 B | 7 | 9.2 ms | shortest that still works - one jq expression, no shell around it |
+| 01 | `day01.sh` | Bash | 1137 B | 39 | 43.5 ms | builtins only - no sort, no awk, no expr, no subprocesses |
+| 02 | `day02.py` | Python | 657 B | 25 | 9.1 ms | the plain one - readable Python, the baseline the others are judged against |
+| 02 | `day02.rs` | Rust | 1730 B | 48 | 2.5 ms | fastest that works - batch each colour in one closed-form step |
+| 02 | `day02.sql` | SQLite | 1963 B | 43 | 8.6 ms | wrong tool, no host code - the whole puzzle is one statement |
+| 03 | `day03.tcl` | Tcl | 1406 B | 41 | 860.6 ms | wrong tool, right answer - pure Tcl 8.6, no packages, one array keyed x,y |
+| 03 | `day03.go` | Go | 1766 B | 78 | 101.3 ms | fastest that works - hand-written byte scanner, standard library only |
+| 03 | `day03.py` | Python | 2244 B | 81 | 68.3 ms | the plain one - readable Python, the baseline the others are judged against |
+| 04 | `day04.py` | Python | 1525 B | 72 | 91.8 ms | — |
+| 04 | `day04.mk` | Make | 2024 B | 56 | 11073.5 ms | — |
+| 04 | `day04.cpp` | C++ | 3755 B | 101 | 3.3 ms | — |
+| 05 | `day05.py` | Python | 1062 B | 41 | 17.2 ms | — |
+| 05 | `day05.lua` | Lua | 1880 B | 65 | 18.6 ms | Lua 5.4 only - no libraries, one table used as a set, integer arithmetic |
+| 05 | `day05.rs` | Rust | 3172 B | 103 | 10.8 ms | fastest that works - std::thread::scope, zero crates (rayon would need a registry) |
+| 06 | `day06.py` | Python | 2292 B | 85 | 12.1 ms | — |
 
-Measured on one machine (Intel i7-14700F), wall clock including interpreter startup, best of 5 runs, with Python 3.14.10 · bash 5.3.20 · jq 1.8.2 · SQLite 3.50.4 · rustc 1.100.1. Every row was produced by running the file in this repo, so the numbers cannot drift from the code. The point is the shape of the code, not the benchmark: the 10 languages here span 365-3755 bytes, and the widest runtime gap (day02.rs at 2.0 ms against day04.mk at 12718.1 ms) is the difference between a closed form and a simulation.
+Measured on one machine (Intel i7-14700F), wall clock including interpreter startup, best of 5 runs, with Python 3.14.10 · bash 5.3.20 · jq 1.8.2 · SQLite 3.50.4 · rustc 1.100.1. Every row was produced by running the file in this repo, so the numbers cannot drift from the code. The point is the shape of the code, not the benchmark: the 10 languages here span 365-3755 bytes, and the widest runtime gap (day02.rs at 2.5 ms against day04.mk at 11073.5 ms) is the difference between a closed form and a simulation.
 <!-- END GENERATED -->
 
 ## Running them
