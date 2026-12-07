@@ -30,62 +30,131 @@ table can never claim a rule the code does not actually follow.
 <!-- BEGIN GENERATED (tools/publish_solutions.py) -->
 **After 7 days: 19 solutions in 12 languages** — Bash, C, C++, Go, Lua, Make, Python, Rust, SQLite, Scheme, Tcl, jq.
 
-| day | file | language | size | lines | best | the rule I gave myself |
-|---|---|---|---|---|---|---|
-| 01 | `day01.py` | Python | 365 B | 15 | 7.4 ms | the plain one - readable Python, the baseline the others are judged against |
-| 01 | `day01.jq` | jq | 385 B | 7 | 6.2 ms | shortest that still works - one jq expression, no shell around it |
-| 01 | `day01.sh` | Bash | 1137 B | 39 | 26.5 ms | builtins only - no sort, no awk, no expr, no subprocesses |
-| 02 | `day02.py` | Python | 657 B | 25 | 9.6 ms | the plain one - readable Python, the baseline the others are judged against |
-| 02 | `day02.rs` | Rust | 1730 B | 48 | 2.0 ms | fastest that works - batch each colour in one closed-form step |
-| 02 | `day02.sql` | SQLite | 1963 B | 43 | 9.0 ms | wrong tool, no host code - the whole puzzle is one statement |
-| 03 | `day03.tcl` | Tcl | 1406 B | 41 | 859.4 ms | wrong tool, right answer - pure Tcl 8.6, no packages, one array keyed x,y |
-| 03 | `day03.go` | Go | 1766 B | 78 | 96.1 ms | fastest that works - hand-written byte scanner, standard library only |
-| 03 | `day03.py` | Python | 2244 B | 81 | 67.7 ms | the plain one - readable Python, the baseline the others are judged against |
-| 04 | `day04.py` | Python | 1525 B | 72 | 64.1 ms | — |
-| 04 | `day04.mk` | Make | 2024 B | 56 | 5744.3 ms | — |
-| 04 | `day04.cpp` | C++ | 3755 B | 101 | 2.8 ms | — |
-| 05 | `day05.py` | Python | 1062 B | 41 | 19.4 ms | — |
-| 05 | `day05.lua` | Lua | 1880 B | 65 | 17.6 ms | Lua 5.4 only - no libraries, one table used as a set, integer arithmetic |
-| 05 | `day05.rs` | Rust | 3172 B | 103 | 6.7 ms | fastest that works - std::thread::scope, zero crates (rayon would need a registry) |
-| 06 | `day06.py` | Python | 2292 B | 85 | 10.8 ms | — |
-| 07 | `day07.py` | Python | 2943 B | 98 | 19.7 ms | — |
-| 07 | `day07.scm` | Scheme | 4830 B | 123 | 38.5 ms | srfi-1/13 + rnrs io ports only; exact integers; association lists |
-| 07 | `day07.c` | C | 6824 B | 167 | 1.7 ms | fastest runtime - one-pass parse, open-addressed name hash, sparse int64 rows |
+### Day 01
 
-Measured on one machine (Intel i7-14700F), wall clock including interpreter startup, best of 5 runs, with Python 3.14.10 · bash 5.3.20 · jq 1.8.2 · SQLite 3.54.1 · rustc 1.100.1. Every row was produced by running the file in this repo, so the numbers cannot drift from the code. The point is the shape of the code, not the benchmark: the 12 languages here span 365-6824 bytes, and the widest runtime gap (day07.c at 1.7 ms against day04.mk at 5744.3 ms) is the difference between a closed form and a simulation.
+| file | language | size | lines | best | the rule I gave myself |
+|---|---|---|---|---|---|
+| `day01.py` | Python | 365 B | 15 | 22.3 ms | the plain one - readable Python, the baseline the others are judged against |
+| `day01.jq` | jq | 385 B | 7 | 5.5 ms | shortest that still works - one jq expression, no shell around it |
+| `day01.sh` | Bash | 1137 B | 39 | 50.3 ms | builtins only - no sort, no awk, no expr, no subprocesses |
+
+### Day 02
+
+| file | language | size | lines | best | the rule I gave myself |
+|---|---|---|---|---|---|
+| `day02.py` | Python | 657 B | 25 | 11.7 ms | the plain one - readable Python, the baseline the others are judged against |
+| `day02.rs` | Rust | 1730 B | 48 | 1.6 ms | fastest that works - batch each colour in one closed-form step |
+| `day02.sql` | SQLite | 1963 B | 43 | 6.1 ms | wrong tool, no host code - the whole puzzle is one statement |
+
+### Day 03
+
+| file | language | size | lines | best | the rule I gave myself |
+|---|---|---|---|---|---|
+| `day03.tcl` | Tcl | 1406 B | 41 | 861.2 ms | wrong tool, right answer - pure Tcl 8.6, no packages, one array keyed x,y |
+| `day03.go` | Go | 1766 B | 78 | 97.3 ms | fastest that works - hand-written byte scanner, standard library only |
+| `day03.py` | Python | 2244 B | 81 | 67.7 ms | the plain one - readable Python, the baseline the others are judged against |
+
+### Day 04
+
+| file | language | size | lines | best | the rule I gave myself |
+|---|---|---|---|---|---|
+| `day04.py` | Python | 1525 B | 72 | 82.4 ms | — |
+| `day04.mk` | Make | 2024 B | 56 | 12230.8 ms | — |
+| `day04.cpp` | C++ | 3755 B | 101 | 3.3 ms | — |
+
+### Day 05
+
+| file | language | size | lines | best | the rule I gave myself |
+|---|---|---|---|---|---|
+| `day05.py` | Python | 1062 B | 41 | 17.8 ms | — |
+| `day05.lua` | Lua | 1880 B | 65 | 15.9 ms | Lua 5.4 only - no libraries, one table used as a set, integer arithmetic |
+| `day05.rs` | Rust | 3172 B | 103 | 5.9 ms | fastest that works - std::thread::scope, zero crates (rayon would need a registry) |
+
+### Day 06
+
+| file | language | size | lines | best | the rule I gave myself |
+|---|---|---|---|---|---|
+| `day06.py` | Python | 2292 B | 85 | 12.6 ms | — |
+
+### Day 07
+
+| file | language | size | lines | best | the rule I gave myself |
+|---|---|---|---|---|---|
+| `day07.py` | Python | 2943 B | 98 | 19.7 ms | — |
+| `day07.scm` | Scheme | 4830 B | 123 | 34.4 ms | srfi-1/13 + rnrs io ports only; exact integers; association lists |
+| `day07.c` | C | 6824 B | 167 | 1.9 ms | fastest runtime - one-pass parse, open-addressed name hash, sparse int64 rows |
+
+Measured on one machine (Intel i7-14700F), wall clock including interpreter startup, best of 5 runs, with Python 3.14.10 · bash 5.3.20 · jq 1.8.2 · SQLite 3.50.4 · rustc 1.100.1. Every row was produced by running the file in this repo, so the numbers cannot drift from the code. The point is the shape of the code, not the benchmark: the 12 languages here span 365-6824 bytes, and the widest runtime gap (day02.rs at 1.6 ms against day04.mk at 12230.8 ms) is the difference between a closed form and a simulation.
 <!-- END GENERATED -->
 
 ## Running them
 
 | suffix | command | needs |
 |---|---|---|
-| `.py` | `python3 day01.py < input` | Python 3.10+ |
-| `.sh` | `bash day01.sh < input` | bash 4+ (associative arrays) |
-| `.jq` | `jq -Rsr -f day01.jq < input` | jq |
-| `.rs` | `rustc -O -o day02 day02.rs && ./day02 < input` | rustc |
-| `.sql` | `sqlite3 -init day02.sql :memory: < input` | sqlite3 |
+| `.py` | `python3 2026/day01.py < input` | Python 3.10+ |
+| `.sh` | `bash 2026/day01.sh < input` | bash 4+ (associative arrays) |
+| `.jq` | `jq -Rsr -f 2026/day01.jq < input` | jq |
+| `.rs` | `rustc -O -o day02 2026/day02.rs && ./day02 < input` | rustc |
+| `.sql` | `sqlite3 -init 2026/day02.sql :memory: < input` *(pipe, not `<`)* | sqlite3 |
+| `.go` | `go run 2026/day03.go < input` | Go 1.21+ |
+| `.tcl` | `tclsh 2026/day03.tcl < input` | Tcl 8.6 |
+| `.cpp` | `g++ -O3 -std=c++23 -o day04 2026/day04.cpp && ./day04 < input` | g++ (C++23) |
+| `.mk` | `make -s -f 2026/day04.mk run < input` | GNU Make |
+| `.lua` | `lua 2026/day05.lua < input` | Lua 5.4 |
+| `.c` | `gcc -O3 -o day07 2026/day07.c && ./day07 < input` | gcc |
+| `.scm` | `guile 2026/day07.scm < input` | GNU Guile 3 |
 
 Every program reads the input on **stdin** and prints the answer for part 1 then part 2,
 one per line.
 
 ## Notes on the approaches
 
-- **day 01** is a counting problem: tally the values, rank them, multiply the top three and
-  the bottom three. The interesting part is that ties at the cut line make the answer
-  ambiguous, so the ranking is made total by breaking ties on value.
-- **day 02** is a walk over six states. Part 1 replays it. Part 2 is greedy: always take the
-  colour that is furthest ahead of you. The Rust version batches a whole colour at once —
-  after `n` uses of one colour the position and the distance both advance by a closed form,
-  so the loop only re-picks when a colour runs out. The SQLite version does both walks as
-  recursive CTEs with no host code at all; it is the version I am happiest with, and the one
-  that taught me that an unqualified column in a correlated subquery binds to the
-  *innermost* `FROM`.
+- **day 01** — Counting and ranking: tally the values, rank them, multiply the top three and
+  the bottom three. Ties at the cut line make the answer ambiguous unless the ordering is made
+  total by breaking ties on value.
+- **day 02** — Six-state walk: Part 1 replays it; Part 2 is greedy (always take the colour
+  furthest ahead). The Rust version batches each colour in closed form, and the SQLite version
+  runs both walks as recursive CTEs with no host code at all.
+- **day 03** — Squares on a point grid: Part 1 counts axis-aligned squares using row bitsets
+  `(m & (m >> d)).bit_count()` in $O(H^2)$; Part 2 allows arbitrary rotations by taking each
+  point pair as a side, rotating $\pm 90^\circ$, and dividing by 4.
+- **day 04** — Periodic barcode conflicts with wildcards: Part 1 checks each line independently;
+  Part 2 joins the entire document into one long barcode, requiring per-colour position bitmasks
+  to avoid an $O(n^2)$ blow-up. Re-implemented in C++23 with compile-time template fold trees
+  and in GNU Make where the dependency graph executes the search.
+- **day 05** — Shortest button-press reachability: BFS over screen states; Part 2 relaxes the
+  press limit and caps the display at four digits. The Rust version encodes buttons as an enum
+  and runs both parts concurrently with `std::thread::scope`.
+- **day 06** — Grid reconstruction from an adjacency list: locate the degree-2 corners, run two
+  BFS passes from adjacent corners to recover every node's $(r, c)$ coordinates, then apply
+  the dihedral symmetries in Part 2 to find the right orientation.
+- **day 07** — Named 2D locations defined by offsets and midpoints: Part 1 resolves by memoized
+  chasing from known coordinates, but Part 2's target references undefined `between` operands,
+  turning the document into a simultaneous linear constraint system solved by Gaussian
+  elimination. The C version uses a single-pass parser, open-addressed hash table, and sparse
+  `int64` rows (1.7 ms).
+
+## Difficulties encountered
+
+- **Day 2 (SQLite):** Unqualified columns inside a correlated `NOT EXISTS (… FROM q AS t …)`
+  bind to the innermost `FROM`, silently disabling the filter and exploding recursion. Also,
+  `sqlite3 -init file :memory:` must receive input through a **pipe** rather than `< file`
+  (redirection causes the interactive loop to re-read stdin as SQL).
+- **Day 3 (wording trap):** Part 1's "grid-aligned square" meant axis-aligned only (deliberately
+  excluding $45^\circ$ diamonds), which wasn't obvious until checking the worked examples carefully.
+- **Day 4 (algorithm + toolchain):** Joining all lines into one 20k-char barcode broke naive
+  per-line $O(n^2)$ solvers. On the toolchain side, a `gcc` snapshot upgrade made a single
+  8192-term C++ fold-expression un-compilable (fixed by splitting into a binary fold tree with
+  leaf folds $\le 64$), and GNU Make silently skipped bare pattern rules on phony targets
+  (fixed with static pattern rules).
+- **Day 7 (Part 2 twist + Guile):** Part 2 shipped no worked example and its target's `between`
+  operands were undefined anywhere in the input, breaking dependency-chaining solvers until
+  reformulated as a full linear system. In GNU Guile, `srfi-69` hash tables threw a backend
+  type error in this build, so the Scheme version uses association lists instead.
+- **Missing local toolchains:** `zig`, `nushell`, `dc`, and `gnuplot` weren't installed on this
+  box, so those planned variants were swapped to Rust, Tcl, and `awk` respectively.
 
 ## Constraints lined up for the rest of the month
 
-nushell dataframe pipeline and Go with a hand-written scanner (d3) · a `Makefile` where the
-dependency graph *is* the algorithm, and C++23 with the logic in templates (d4) · Lua on
-headless nvim, Rust + rayon (d5) · PostScript run by ghostscript (d6) · Guile Scheme written
-point-free, at most 10 characters per part (d7) · `dc` reverse-polish with no variables (d8)
-· a declarative z3 model with no algorithm at all (d9) · Perl golf (d10) · Whitespace (d11) ·
-TeX and a Piet interpreter (d12).
+`awk` reverse-polish stack machine (d8) · a declarative z3 model with no search loop (d9) ·
+Perl golf (d10) · Whitespace (d11) · TeX and a Piet interpreter (d12).
