@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Advent of Code 2026 - day 8 (Python + matplotlib): the word pass, grown.
+
+Constraint: one file; prints both answers on stdout and renders the string
+extension as a GIF (saved under ~/scratch/aoc-anim/, never beside the source).
+
+Each frame is the string after one extension step: cells are coloured by
+letter, the chunk copied at that step is highlighted in gold, and the final
+frame marks the password window. The part-2 window sits at ~1e14 - far too
+deep to draw - so it is computed by tracing positions backwards through the
+chunks that contain them, a handful of jumps from 1e14 down into the seed.
+"""
+import os
+import sys
+from math import isqrt
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.animation import FuncAnimation, PillowWriter
+from matplotlib.colors import ListedColormap
+
+
+def parse(text):
+    seed = start = length = None
+    for line in text.splitlines():
+        if line.startswith("Seed:"):
+            seed = line.split(":", 1)[1].strip()
+        elif line.startswith("Password start:"):
+            start = int(line.split(":", 1)[1])
+        elif line.startswith("Password length:"):
+            length = int(line.split(":", 1)[1])
+    return seed, start, length
+
+
+def char_at(seed, p):
+    n = len(seed)
+    while p >= n:
+        d = p - n
+        j = (isqrt(8 * d + 1) - 1) // 2
+        while n + j * (j + 1) // 2 <= p:
+            j += 1
+        while j > 1 and n + j * (j - 1) // 2 > p:
+            j -= 1
+        r = p - (n + j * (j - 1) // 2)
+        p = 2 * j - 2 - r
+    return seed[p]
+
+
+def main():
+    text = sys.stdin.read()
+    seed, start, length = parse(text)
+
+    # Part 1, keeping every intermediate string as a frame.
+    s = list(seed)
+    frames = [list(s)]
+    step = 1
+    while len(s) < start + length - 1:
+        s.extend(s[step - 1:step - 1 + step][::-1])
+        frames.append(list(s))
+        step += 1
+    p1 = "".join(s[start - 1:start - 1 + length])
+
+    # Part 2: same password, start shifted by 100000000000000.
+    start2 = start + 100000000000000
+    p2 = "".join(char_at(seed, start2 - 1 + i) for i in range(length))
+
+    print(p1)
+    print(p2)
+
+    # GIF: cells coloured by letter, newest chunk gold, password window blue.
+    cols = 40
+    letters = sorted(set("".join(frames[-1])))
+    cmap = ListedColormap([plt.get_cmap("hsv")(i / max(1, len(letters)))
+                           for i in range(len(letters) + 2)])
+    cmap.set_bad("#222")
+    fig, ax = plt.subplots(figsize=(11, 7))
+
+    def draw(k):
+        ax.clear()
+        chars = frames[k]
+        rows = (len(chars) + cols - 1) // cols
+        idx = np.full(rows * cols, -1)
+        for i, ch in enumerate(chars):
+            idx[i] = letters.index(ch)
+        idx = idx.reshape(rows, cols)
+        if k > 0:
+            lo = len(frames[k - 1])
+            hi = lo + (k)
+            for i in range(lo, min(hi, len(chars))):
+                idx[i // cols, i % cols] = len(letters)
+        if k == len(frames) - 1:
+            for i in range(start - 1, start + length - 1):
+                idx[i // cols, i % cols] = len(letters) + 1
+        ax.imshow(idx, cmap=cmap, aspect="equal")
+        ax.set_title(f"step {k}: length {len(chars)}  |  part 1 = {p1}  "
+                     f"|  part 2 = {p2} (start {start2})")
+        ax.set_xlabel("gold = chunk copied this step; blue = password window")
+
+    anim = FuncAnimation(fig, draw, frames=len(frames), interval=350)
+    out = os.path.expanduser("~/scratch/aoc-anim/aoc-day08.gif")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    anim.save(out, writer=PillowWriter(fps=3))
+    print(f"gif: {out}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

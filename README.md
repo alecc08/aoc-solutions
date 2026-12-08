@@ -28,65 +28,73 @@ The `Constraint:` line in each file is what the table's last column is built fro
 table can never claim a rule the code does not actually follow.
 
 <!-- BEGIN GENERATED (tools/publish_solutions.py) -->
-**After 7 days: 21 solutions in 14 languages** — Bash, C, C++, Go, Lua, Make, PostScript, Python, Python+matplotlib, Rust, SQLite, Scheme, Tcl, jq.
+**After 8 days: 24 solutions in 15 languages** — Bash, C, C++, Go, Lua, Make, PostScript, Python, Python+matplotlib, Rust, SQLite, Scheme, Tcl, awk, jq.
 
 ### Day 01
 
 | file | language | size | lines | best | the rule I gave myself |
 |---|---|---|---|---|---|
-| `day01.py` | Python | 365 B | 15 | 13.0 ms | the plain one - readable Python, the baseline the others are judged against |
-| `day01.jq` | jq | 385 B | 7 | 7.9 ms | shortest that still works - one jq expression, no shell around it |
-| `day01.sh` | Bash | 1137 B | 39 | 39.6 ms | builtins only - no sort, no awk, no expr, no subprocesses |
+| `day01.py` | Python | 365 B | 15 | 9.8 ms | the plain one - readable Python, the baseline the others are judged against |
+| `day01.jq` | jq | 385 B | 7 | 9.0 ms | shortest that still works - one jq expression, no shell around it |
+| `day01.sh` | Bash | 1137 B | 39 | 29.5 ms | builtins only - no sort, no awk, no expr, no subprocesses |
 
 ### Day 02
 
 | file | language | size | lines | best | the rule I gave myself |
 |---|---|---|---|---|---|
-| `day02.py` | Python | 657 B | 25 | 9.5 ms | the plain one - readable Python, the baseline the others are judged against |
-| `day02.rs` | Rust | 1730 B | 48 | 2.1 ms | fastest that works - batch each colour in one closed-form step |
-| `day02.sql` | SQLite | 1963 B | 43 | 12.1 ms | wrong tool, no host code - the whole puzzle is one statement |
+| `day02.py` | Python | 657 B | 25 | 7.6 ms | the plain one - readable Python, the baseline the others are judged against |
+| `day02.rs` | Rust | 1730 B | 48 | 1.6 ms | fastest that works - batch each colour in one closed-form step |
+| `day02.sql` | SQLite | 1963 B | 43 | 9.3 ms | wrong tool, no host code - the whole puzzle is one statement |
 
 ### Day 03
 
 | file | language | size | lines | best | the rule I gave myself |
 |---|---|---|---|---|---|
-| `day03.tcl` | Tcl | 1406 B | 41 | 870.5 ms | wrong tool, right answer - pure Tcl 8.6, no packages, one array keyed x,y |
-| `day03.go` | Go | 1766 B | 78 | 88.0 ms | fastest that works - hand-written byte scanner, standard library only |
-| `day03.py` | Python | 2244 B | 81 | 70.1 ms | the plain one - readable Python, the baseline the others are judged against |
+| `day03.tcl` | Tcl | 1406 B | 41 | 869.1 ms | wrong tool, right answer - pure Tcl 8.6, no packages, one array keyed x,y |
+| `day03.go` | Go | 1766 B | 78 | 71.1 ms | fastest that works - hand-written byte scanner, standard library only |
+| `day03.py` | Python | 2244 B | 81 | 68.3 ms | the plain one - readable Python, the baseline the others are judged against |
 
 ### Day 04
 
 | file | language | size | lines | best | the rule I gave myself |
 |---|---|---|---|---|---|
-| `day04.py` | Python | 1525 B | 72 | 81.4 ms | — |
-| `day04.mk` | Make | 2024 B | 56 | 3377.1 ms | — |
-| `day04.cpp` | C++ | 3755 B | 101 | 3.3 ms | — |
+| `day04.py` | Python | 1525 B | 72 | 68.7 ms | — |
+| `day04.mk` | Make | 2024 B | 56 | 12058.1 ms | — |
+| `day04.cpp` | C++ | 3755 B | 101 | 2.7 ms | — |
 
 ### Day 05
 
 | file | language | size | lines | best | the rule I gave myself |
 |---|---|---|---|---|---|
-| `day05.py` | Python | 1062 B | 41 | 27.5 ms | — |
-| `day05.lua` | Lua | 1880 B | 65 | 23.1 ms | Lua 5.4 only - no libraries, one table used as a set, integer arithmetic |
-| `day05.rs` | Rust | 3172 B | 103 | 2.8 ms | fastest that works - std::thread::scope, zero crates (rayon would need a registry) |
+| `day05.py` | Python | 1062 B | 41 | 19.1 ms | — |
+| `day05.lua` | Lua | 1880 B | 65 | 16.6 ms | Lua 5.4 only - no libraries, one table used as a set, integer arithmetic |
+| `day05.rs` | Rust | 3172 B | 103 | 8.6 ms | fastest that works - std::thread::scope, zero crates (rayon would need a registry) |
 
 ### Day 06
 
 | file | language | size | lines | best | the rule I gave myself |
 |---|---|---|---|---|---|
-| `day06.py` | Python | 2292 B | 85 | 13.2 ms | — |
-| `day06.anim` | Python+matplotlib | 5041 B | 149 | 8131.1 ms | one file; prints both answers on stdout and renders the reconstruction |
-| `day06.ps` | PostScript | 5310 B | 143 | 36.7 ms | — |
+| `day06.py` | Python | 2292 B | 85 | 12.3 ms | — |
+| `day06.anim` | Python+matplotlib | 5041 B | 149 | 6252.7 ms | one file; prints both answers on stdout and renders the reconstruction |
+| `day06.ps` | PostScript | 5310 B | 143 | 36.2 ms | — |
 
 ### Day 07
 
 | file | language | size | lines | best | the rule I gave myself |
 |---|---|---|---|---|---|
-| `day07.py` | Python | 2943 B | 98 | 20.2 ms | — |
-| `day07.scm` | Scheme | 4830 B | 123 | 35.1 ms | srfi-1/13 + rnrs io ports only; exact integers; association lists |
-| `day07.c` | C | 6824 B | 167 | 1.9 ms | fastest runtime - one-pass parse, open-addressed name hash, sparse int64 rows |
+| `day07.py` | Python | 2943 B | 98 | 21.3 ms | — |
+| `day07.scm` | Scheme | 4830 B | 123 | 37.7 ms | srfi-1/13 + rnrs io ports only; exact integers; association lists |
+| `day07.c` | C | 6824 B | 167 | 1.6 ms | fastest runtime - one-pass parse, open-addressed name hash, sparse int64 rows |
 
-Measured on one machine (Intel i7-14700F), wall clock including interpreter startup, best of 5 runs, with Python 3.14.10 · bash 5.3.20 · jq 1.8.2 · SQLite 3.50.4 · rustc 1.100.1. Every row was produced by running the file in this repo, so the numbers cannot drift from the code. The point is the shape of the code, not the benchmark: the 14 languages here span 365-6824 bytes, and the widest runtime gap (day07.c at 1.9 ms against day06.anim at 8131.1 ms) is the difference between a closed form and a simulation.
+### Day 08
+
+| file | language | size | lines | best | the rule I gave myself |
+|---|---|---|---|---|---|
+| `day08.py` | Python | 1399 B | 48 | 9.4 ms | — |
+| `day08.awk` | awk | 2004 B | 59 | 3.1 ms | weird language - every number in the position trace is pushed and |
+| `day08.anim` | Python+matplotlib | 3722 B | 109 | 3882.7 ms | one file; prints both answers on stdout and renders the string |
+
+Measured on one machine (Intel i7-14700F), wall clock including interpreter startup, best of 5 runs, with Python 3.14.10 · bash 5.3.20 · jq 1.8.2 · SQLite 3.54.1 · rustc 1.100.1. Every row was produced by running the file in this repo, so the numbers cannot drift from the code. The point is the shape of the code, not the benchmark: the 15 languages here span 365-6824 bytes, and the widest runtime gap (day02.rs at 1.6 ms against day04.mk at 12058.1 ms) is the difference between a closed form and a simulation.
 <!-- END GENERATED -->
 
 ## Running them
