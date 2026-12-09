@@ -34,75 +34,75 @@ table can never claim a rule the code does not actually follow.
 
 | file | language | size | lines | best | the rule I gave myself |
 |---|---|---|---|---|---|
-| `day01.py` | Python | 365 B | 15 | 9.1 ms | the plain one - readable Python, the baseline the others are judged against |
-| `day01.jq` | jq | 385 B | 7 | 5.5 ms | shortest that still works - one jq expression, no shell around it |
-| `day01.sh` | Bash | 1137 B | 39 | 28.4 ms | builtins only - no sort, no awk, no expr, no subprocesses |
+| `day01.py` | Python | 365 B | 15 | 13.1 ms | the plain one - readable Python, the baseline the others are judged against |
+| `day01.jq` | jq | 385 B | 7 | 4.8 ms | shortest that still works - one jq expression, no shell around it |
+| `day01.sh` | Bash | 1137 B | 39 | 40.5 ms | builtins only - no sort, no awk, no expr, no subprocesses |
 
 ### Day 02
 
 | file | language | size | lines | best | the rule I gave myself |
 |---|---|---|---|---|---|
-| `day02.py` | Python | 657 B | 25 | 13.0 ms | the plain one - readable Python, the baseline the others are judged against |
-| `day02.rs` | Rust | 1730 B | 48 | 1.3 ms | fastest that works - batch each colour in one closed-form step |
-| `day02.sql` | SQLite | 1963 B | 43 | 11.0 ms | wrong tool, no host code - the whole puzzle is one statement |
+| `day02.py` | Python | 657 B | 25 | 12.9 ms | the plain one - readable Python, the baseline the others are judged against |
+| `day02.rs` | Rust | 1730 B | 48 | 2.7 ms | fastest that works - batch each colour in one closed-form step |
+| `day02.sql` | SQLite | 1963 B | 43 | 14.9 ms | wrong tool, no host code - the whole puzzle is one statement |
 
 ### Day 03
 
 | file | language | size | lines | best | the rule I gave myself |
 |---|---|---|---|---|---|
-| `day03.tcl` | Tcl | 1406 B | 41 | 868.5 ms | wrong tool, right answer - pure Tcl 8.6, no packages, one array keyed x,y |
-| `day03.go` | Go | 1766 B | 78 | 103.6 ms | fastest that works - hand-written byte scanner, standard library only |
-| `day03.py` | Python | 2244 B | 81 | 69.9 ms | the plain one - readable Python, the baseline the others are judged against |
+| `day03.tcl` | Tcl | 1406 B | 41 | 865.7 ms | wrong tool, right answer - pure Tcl 8.6, no packages, one array keyed x,y |
+| `day03.go` | Go | 1766 B | 78 | 104.8 ms | fastest that works - hand-written byte scanner, standard library only |
+| `day03.py` | Python | 2244 B | 81 | 67.9 ms | the plain one - readable Python, the baseline the others are judged against |
 
 ### Day 04
 
 | file | language | size | lines | best | the rule I gave myself |
 |---|---|---|---|---|---|
-| `day04.py` | Python | 1525 B | 72 | 69.3 ms | — |
-| `day04.mk` | Make | 2024 B | 56 | 12211.2 ms | — |
-| `day04.cpp` | C++ | 3755 B | 101 | 3.5 ms | — |
+| `day04.py` | Python | 1525 B | 72 | 68.0 ms | — |
+| `day04.mk` | Make | 2024 B | 56 | 11716.7 ms | — |
+| `day04.cpp` | C++ | 3755 B | 101 | 3.0 ms | — |
 
 ### Day 05
 
 | file | language | size | lines | best | the rule I gave myself |
 |---|---|---|---|---|---|
-| `day05.py` | Python | 1062 B | 41 | 19.2 ms | — |
-| `day05.lua` | Lua | 1880 B | 65 | 16.5 ms | Lua 5.4 only - no libraries, one table used as a set, integer arithmetic |
+| `day05.py` | Python | 1062 B | 41 | 18.4 ms | — |
+| `day05.lua` | Lua | 1880 B | 65 | 16.6 ms | Lua 5.4 only - no libraries, one table used as a set, integer arithmetic |
 | `day05.rs` | Rust | 3172 B | 103 | 6.1 ms | fastest that works - std::thread::scope, zero crates (rayon would need a registry) |
 
 ### Day 06
 
 | file | language | size | lines | best | the rule I gave myself |
 |---|---|---|---|---|---|
-| `day06.py` | Python | 2292 B | 85 | 12.4 ms | — |
-| `day06.anim` | Python+matplotlib | 5041 B | 149 | 6273.0 ms | one file; prints both answers on stdout and renders the reconstruction |
-| `day06.ps` | PostScript | 5310 B | 143 | 36.2 ms | — |
+| `day06.py` | Python | 2292 B | 85 | 14.5 ms | — |
+| `day06.anim` | Python+matplotlib | 5041 B | 149 | 6250.9 ms | one file; prints both answers on stdout and renders the reconstruction |
+| `day06.ps` | PostScript | 5310 B | 143 | 35.7 ms | — |
 
 ### Day 07
 
 | file | language | size | lines | best | the rule I gave myself |
 |---|---|---|---|---|---|
-| `day07.py` | Python | 2943 B | 98 | 20.7 ms | — |
-| `day07.scm` | Scheme | 4830 B | 123 | 34.5 ms | srfi-1/13 + rnrs io ports only; exact integers; association lists |
-| `day07.c` | C | 6824 B | 167 | 2.0 ms | fastest runtime - one-pass parse, open-addressed name hash, sparse int64 rows |
+| `day07.py` | Python | 2943 B | 98 | 20.4 ms | — |
+| `day07.scm` | Scheme | 4830 B | 123 | 37.2 ms | srfi-1/13 + rnrs io ports only; exact integers; association lists |
+| `day07.c` | C | 6824 B | 167 | 1.7 ms | fastest runtime - one-pass parse, open-addressed name hash, sparse int64 rows |
 
 ### Day 08
 
 | file | language | size | lines | best | the rule I gave myself |
 |---|---|---|---|---|---|
-| `day08.py` | Python | 1399 B | 48 | 9.5 ms | — |
-| `day08.awk` | awk | 2004 B | 59 | 2.3 ms | weird language - every number in the position trace is pushed and |
-| `day08.anim` | Python+matplotlib | 3722 B | 109 | 3896.3 ms | one file; prints both answers on stdout and renders the string |
+| `day08.py` | Python | 1399 B | 48 | 9.9 ms | — |
+| `day08.awk` | awk | 2004 B | 59 | 3.0 ms | weird language - every number in the position trace is pushed and |
+| `day08.anim` | Python+matplotlib | 3722 B | 109 | 3916.0 ms | one file; prints both answers on stdout and renders the string |
 
 ### Day 09
 
 | file | language | size | lines | best | the rule I gave myself |
 |---|---|---|---|---|---|
-| `day09.py` | Python | 6808 B | 225 | 609.3 ms | — |
-| `day09.z3` | Python+z3 | 6950 B | 228 | 1774.8 ms | z3 declarative model - part 2 is stated, not algorithmised: one Bool |
-| `day09.bpy` | Blender | 9507 B | 308 | 4109.7 ms | wrong tool - every pipe cell becomes a 3D object at its grid |
+| `day09.py` | Python | 6808 B | 225 | 614.8 ms | — |
+| `day09.z3` | Python+z3 | 6950 B | 228 | 1789.3 ms | z3 declarative model - part 2 is stated, not algorithmised: one Bool |
+| `day09.bpy` | Blender | 9507 B | 308 | 4133.1 ms | wrong tool - every pipe cell becomes a 3D object at its grid |
 
-Measured on one machine (Intel i7-14700F), wall clock including interpreter startup, best of 5 runs, with Python 3.14.10 · bash 5.3.20 · jq 1.8.2 · SQLite 3.54.1 · rustc 1.100.1. Every row was produced by running the file in this repo, so the numbers cannot drift from the code. The point is the shape of the code, not the benchmark: the 17 languages here span 365-9507 bytes, and the widest runtime gap (day02.rs at 1.3 ms against day04.mk at 12211.2 ms) is the difference between a closed form and a simulation.
+Measured on one machine (Intel i7-14700F), wall clock including interpreter startup, best of 5 runs, with Python 3.14.10 · bash 5.3.20 · jq 1.8.2 · SQLite 3.50.4 · rustc 1.100.1. Every row was produced by running the file in this repo, so the numbers cannot drift from the code. The point is the shape of the code, not the benchmark: the 17 languages here span 365-9507 bytes, and the widest runtime gap (day07.c at 1.7 ms against day04.mk at 11716.7 ms) is the difference between a closed form and a simulation.
 <!-- END GENERATED -->
 
 ## Running them
