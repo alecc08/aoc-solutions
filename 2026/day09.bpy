@@ -1,0 +1,308 @@
+"""Advent of Code 2026 - day 9 (Blender): the pipe grid rebuilt as a 3D scene.
+
+Constraint: wrong tool - every pipe cell becomes a 3D object at its grid
+position and every loop edge becomes a connecting pipe segment; both answers
+are read back out of the scene's object properties, never out of the grid.
+"""
+import sys
+import time
+
+import bpy
+import z3
+from collections import Counter, defaultdict
+
+DIRS = {'U': (-1, 0), 'D': (1, 0), 'L': (0, -1), 'R': (0, 1)}
+OPP = {'U': 'D', 'D': 'U', 'L': 'R', 'R': 'L'}
+SHAPE_DIRS = {'|': {'U', 'D'}, '-': {'L', 'R'}, 'F': {'D', 'R'},
+              '7': {'D', 'L'}, 'L': {'U', 'R'}, 'J': {'U', 'L'}}
+DIRS_SHAPE = {frozenset(v): k for k, v in SHAPE_DIRS.items()}
+BASE = {'|': 2, '-': 3, 'F': 5, '7': 7, 'L': 11, 'J': 13}
+
+LARGER = """..........
+.|.F..|...
+..|....-..
+...L.F-..J
+L...#...-.
+.....-...|
+..7#L..|..
+|.........
+..||..-.-.
+.........."""
+
+SIX = """...#..
+......
+F...F.
+L..7..
+......
+...#.."""
+
+EXAMPLES = [(LARGER, 1853455, 2663193), (SIX, 290521, 662985)]
+
+
+def deduce(rows):
+    grid = [list(r) for r in rows]
+    h, w = len(grid), len(grid[0])
+    changed = True
+    while changed:
+        changed = False
+        for r in range(h):
+            for c in range(w):
+                if grid[r][c] != '.':
+                    continue
+                forced, blocked = set(), set()
+                for d, (dr, dc) in DIRS.items():
+                    nr, nc = r + dr, c + dc
+                    if not (0 <= nr < h and 0 <= nc < w):
+                        blocked.add(d)
+                        continue
+                    ch = grid[nr][nc]
+                    if ch == '#':
+                        blocked.add(d)
+                    elif ch == '.':
+                        pass
+                    elif OPP[d] in SHAPE_DIRS[ch]:
+                        forced.add(d)
+                    else:
+                        blocked.add(d)
+                avail = set(DIRS) - blocked
+                if len(forced) == 2:
+                    grid[r][c] = DIRS_SHAPE[frozenset(forced)]
+                    changed = True
+                elif len(avail) == 2:
+                    grid[r][c] = DIRS_SHAPE[frozenset(avail)]
+                    changed = True
+    return grid
+
+
+def solve_loop(rows):
+    """z3 declarative model of the single giant loop; returns the final board."""
+    grid = deduce(rows)
+    h, w = len(grid), len(grid[0])
+
+    def inb(r, c):
+        return 0 <= r < h and 0 <= c < w
+
+    forced = set()
+    for r in range(h):
+        for c in range(w):
+            X = grid[r][c]
+            if X not in SHAPE_DIRS:
+                continue
+            for d in SHAPE_DIRS[X]:
+                dr, dc = DIRS[d]
+                nr, nc = r + dr, c + dc
+                if inb(nr, nc) and grid[nr][nc] != '#':
+                    forced.add((min((r, c), (nr, nc)), max((r, c), (nr, nc))))
+    free, seen = [], set()
+    for r in range(h):
+        for c in range(w):
+            if grid[r][c] != '.':
+                continue
+            for d, (dr, dc) in DIRS.items():
+                nr, nc = r + dr, c + dc
+                if inb(nr, nc) and grid[nr][nc] == '.':
+                    e = (min((r, c), (nr, nc)), max((r, c), (nr, nc)))
+                    if e not in forced and e not in seen:
+                        seen.add(e)
+                        free.append(e)
+    req = Counter()
+    for (a, b) in forced:
+        for cell in (a, b):
+            if grid[cell[0]][cell[1]] == '.':
+                req[cell] += 1
+    need = {}
+    for r in range(h):
+        for c in range(w):
+            if grid[r][c] == '.':
+                need[(r, c)] = 2 - req[(r, c)]
+    cell_free = defaultdict(list)
+    for i, (a, b) in enumerate(free):
+        cell_free[a].append(i)
+        cell_free[b].append(i)
+
+    s = z3.Solver()
+    x = [z3.Bool(f"e{i}") for i in range(len(free))]
+    for cell, nd in need.items():
+        ids = cell_free[cell]
+        if nd == 0:
+            s.add(z3.Not(z3.Or([x[i] for i in ids])))
+        else:
+            s.add(z3.Sum([z3.If(x[i], 1, 0) for i in ids]) == nd)
+
+    def chosen():
+        m = s.model()
+        return [i for i in range(len(free)) if z3.is_true(m[x[i]])]
+
+    def comps(E):
+        adj = defaultdict(list)
+        for (a, b) in E:
+            adj[a].append(b)
+            adj[b].append(a)
+        seen2 = set()
+        out = []
+        for r in range(h):
+            for c in range(w):
+                if grid[r][c] == '#':
+                    continue
+                cell = (r, c)
+                if cell in seen2:
+                    continue
+                stk = [cell]
+                seen2.add(cell)
+                comp = []
+                while stk:
+                    xx = stk.pop()
+                    comp.append(xx)
+                    for y in adj[xx]:
+                        if y not in seen2:
+                            seen2.add(y)
+                            stk.append(y)
+                out.append(comp)
+        return out
+
+    alln = sum(1 for r in range(h) for c in range(w) if grid[r][c] != '#')
+    for _ in range(400):
+        if s.check() != z3.sat:
+            return None
+        ch = chosen()
+        E = set(forced)
+        for i in ch:
+            E.add(free[i])
+        cs = comps(E)
+        if len(cs) == 1:
+            break
+        proper = [comp for comp in cs if len(comp) < alln]
+        if not proper:
+            return None
+        for comp in proper:
+            S = set(comp)
+            inS = [i for i in range(len(free)) if free[i][0] in S and free[i][1] in S]
+            f_inS = sum(1 for (a, b) in forced if a in S and b in S)
+            if inS:
+                s.add(z3.Sum([z3.If(x[i], 1, 0) for i in inS]) <= len(S) - 1 - f_inS)
+    else:
+        return None
+
+    ch = chosen()
+    dirs = {cell: set() for cell in need}
+    for (a, b) in forced:
+        for cell, o in ((a, b), (b, a)):
+            if grid[cell[0]][cell[1]] == '.':
+                for d, (dr, dc) in DIRS.items():
+                    if (cell[0] + dr, cell[1] + dc) == o:
+                        dirs[cell].add(d)
+    for i in ch:
+        a, b = free[i]
+        for d, (dr, dc) in DIRS.items():
+            if (a[0] + dr, a[1] + dc) == b:
+                dirs[a].add(d)
+            if (b[0] + dr, b[1] + dc) == a:
+                dirs[b].add(d)
+    out = [list(r) for r in grid]
+    for cell, ds in dirs.items():
+        out[cell[0]][cell[1]] = DIRS_SHAPE[frozenset(ds)]
+    return out
+
+
+# ---- the scene -------------------------------------------------------------
+
+NODE_MESH = None
+SEG_MESH = None
+NODES = {}
+
+
+def _mesh(name, verts, faces):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    me.update()
+    return me
+
+
+def build_nodes(grid):
+    global NODE_MESH
+    for obj in list(bpy.data.objects):
+        bpy.data.objects.remove(obj, do_unlink=True)
+    NODE_MESH = _mesh("nodemesh",
+                      [(x, y, z) for x in (-0.35, 0.35) for y in (-0.35, 0.35)
+                       for z in (-0.35, 0.35)],
+                      [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1),
+                       (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)])
+    coll = bpy.context.scene.collection
+    for r, row in enumerate(grid):
+        for c, ch in enumerate(row):
+            if ch == '#':
+                continue
+            obj = bpy.data.objects.new(f"pipe_{r}_{c}", NODE_MESH)
+            obj.location = (c, -r, 0.0)
+            coll.objects.link(obj)
+            NODES[(r, c)] = obj
+            if ch in BASE:
+                obj["row"] = r
+                obj["col"] = c
+                obj["base"] = BASE[ch]
+
+
+def fill_nodes(board):
+    for (r, c), obj in NODES.items():
+        ch = board[r][c]
+        if ch in BASE and "base" not in obj.keys():
+            obj["row"] = r
+            obj["col"] = c
+            obj["base"] = BASE[ch]
+
+
+def build_segments(board):
+    global SEG_MESH
+    SEG_MESH = _mesh("segmesh",
+                     [(x, y, z) for x in (0.0, 1.0) for y in (-0.09, 0.09)
+                      for z in (-0.09, 0.09)],
+                     [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1),
+                      (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)])
+    coll = bpy.context.scene.collection
+    h, w = len(board), len(board[0])
+    edges = set()
+    for r in range(h):
+        for c in range(w):
+            ch = board[r][c]
+            if ch not in SHAPE_DIRS:
+                continue
+            for d in SHAPE_DIRS[ch]:
+                dr, dc = DIRS[d]
+                nr, nc = r + dr, c + dc
+                if 0 <= nr < h and 0 <= nc < w:
+                    a, b = (r, c), (nr, nc)
+                    edges.add((min(a, b), max(a, b)))
+    for (ra, ca), (rb, cb) in sorted(edges):
+        obj = bpy.data.objects.new("seg", SEG_MESH)
+        obj.location = (ca, -ra, 0.0)
+        if rb != ra:
+            obj.rotation_euler = (0.0, 0.0, -1.5707963)
+        coll.objects.link(obj)
+
+
+def scene_answer():
+    total = 0
+    for obj in bpy.data.objects:
+        keys = obj.keys()
+        if "base" in keys:
+            total += obj["base"] * (1 + obj["row"] + 1000 * obj["col"])
+    return total
+
+
+def main():
+    data = sys.stdin.read()
+    rows = [l for l in data.splitlines() if l.strip()]
+    t0 = time.time()
+    grid = deduce(rows)
+    build_nodes(grid)
+    print(scene_answer())
+    board = solve_loop(rows)
+    fill_nodes(board)
+    build_segments(board)
+    print(scene_answer())
+    print(f"# scene: {len(bpy.data.objects)} objects, {time.time()-t0:.1f}s",
+          file=sys.stderr)
+
+
+if __name__ == '__main__':
+    main()
